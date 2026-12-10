@@ -1,0 +1,26 @@
+.app { max-width: 1100px; margin: 0 auto; padding: 1rem; }
+header { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 1rem; margin-bottom: 1rem; }
+header h1 { font-size: 1.4rem; margin: 0; color: #1d4e89; }
+nav { display: flex; gap: .5rem; }
+button { padding: .5rem 1rem; border: 1px solid #1d4e89; border-radius: 6px; background: white; color: #1d4e89; cursor: pointer; font: inherit; }
+button.attivo, button:not(:disabled):hover { background: #1d4e89; color: white; }
+button:disabled { opacity: .5; cursor: default; }
+
+.dropzone { display: block; padding: 2.5rem 1rem; border: 2px dashed #9bb3d1; border-radius: 10px; text-align: center; cursor: pointer; color: #555; }
+.dropzone input { display: none; }
+.stato { color: #1d4e89; }
+.errore { color: #b00020; }
+
+.anteprima { display: grid; grid-template-columns: 1fr 1fr; gap: 1.5rem; margin-top: 1rem; }
+@media (max-width: 760px) { .anteprima { grid-template-columns: 1fr; } }
+.anteprima pre { white-space: pre-wrap; max-height: 60vh; overflow: auto; background: #f5f7fa; padding: .75rem; border-radius: 6px; font-size: .8rem; }
+.anteprima ul { list-style: none; padding: 0; }
+.anteprima li { padding: .5rem; border-bottom: 1px solid #e3e8ef; }
+.anteprima li small { display: block; color: #666; margin-top: .25rem; }
+.anteprima li.incerto { background: #fff7e0; }
+
+.tipo-consiglio_classe { background: #1d4e89; border-color: #1d4e89; }
+.tipo-collegio_docenti { background: #6a3d9a; border-color: #6a3d9a; }
+.tipo-scrutinio { background: #b00020; border-color: #b00020; }
+.tipo-uscita_didattica { background: #2e7d32; border-color: #2e7d32; }
+.tipo-verifica { background: #e65100; border-color: #e65100; }
