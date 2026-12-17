@@ -9,6 +9,7 @@ Progressive Web App per l'ITTS "Belluzzi-Da Vinci" di Rimini: legge le circolari
 - Caricamento di circolari PDF, DOCX, PNG/JPG (anche trascinandole)
 - Estrazione del testo nel browser, con OCR automatico per immagini e PDF scansionati
 - Riconoscimento di numero circolare, oggetto, date, orari, luogo, classi e tipo di evento
+- Importazione delle circolari pubbliche dal sito della scuola (ittsrimini.edu.it), tramite la funzione `api/sito.ts`
 - Anteprima degli eventi proposti, da confermare prima del salvataggio
 - Calendario mese / settimana / agenda in italiano
 - Installabile come app (PWA) e consultabile offline
@@ -30,6 +31,7 @@ Progressive Web App per l'ITTS "Belluzzi-Da Vinci" di Rimini: legge le circolari
 npm install
 cp .env.example .env.local   # inserire le chiavi di Supabase
 npm run dev                  # http://localhost:5173
+npx vercel dev               # come sopra, ma con le funzioni in api/ (import dal sito)
 npm test                     # test del parser
 npm run build                # build di produzione in dist/
 ```
@@ -42,6 +44,8 @@ src/
   extract/     estrazione del testo da PDF, DOCX e immagini (OCR)
   components/  componenti React (caricamento e anteprima)
   lib/         client Supabase
+api/
+  sito.ts      funzione Vercel che legge elenco e allegati dal sito della scuola
 supabase/
   schema.sql   tabelle e regole di sicurezza del database
 ```

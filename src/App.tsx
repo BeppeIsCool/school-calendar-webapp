@@ -10,6 +10,7 @@ import '@fullcalendar/react/skeleton.css'
 import '@fullcalendar/react/themes/classic/theme.css'
 import '@fullcalendar/react/themes/classic/palette.css'
 import Upload from './components/Upload'
+import SitoImport from './components/SitoImport'
 import type { ProposedEvent } from './parser/types'
 import './App.css'
 
@@ -25,7 +26,8 @@ function load(): EventInput[] {
 }
 
 export default function App() {
-  const [vista, setVista] = useState<'calendario' | 'carica'>('calendario')
+  const [vista, setVista] = useState<'calendario' | 'carica' | 'sito'>('calendario')
+  const [fileDaSito, setFileDaSito] = useState<File>()
   const [eventi, setEventi] = useState<EventInput[]>(load)
 
   useEffect(() => localStorage.setItem(STORAGE_KEY, JSON.stringify(eventi)), [eventi])
@@ -54,14 +56,19 @@ export default function App() {
           <button className={vista === 'calendario' ? 'attivo' : ''} onClick={() => setVista('calendario')}>
             Calendario
           </button>
-          <button className={vista === 'carica' ? 'attivo' : ''} onClick={() => setVista('carica')}>
+          <button className={vista === 'carica' ? 'attivo' : ''} onClick={() => { setFileDaSito(undefined); setVista('carica') }}>
             Carica circolare
+          </button>
+          <button className={vista === 'sito' ? 'attivo' : ''} onClick={() => setVista('sito')}>
+            Dal sito della scuola
           </button>
         </nav>
       </header>
       <main>
-        {vista === 'carica' ? (
-          <Upload onConfirm={aggiungi} />
+        {vista === 'sito' ? (
+          <SitoImport onFile={f => { setFileDaSito(f); setVista('carica') }} />
+        ) : vista === 'carica' ? (
+          <Upload onConfirm={aggiungi} file={fileDaSito} />
         ) : (
           <FullCalendar
             plugins={[dayGridPlugin, timeGridPlugin, listPlugin, classicThemePlugin]}

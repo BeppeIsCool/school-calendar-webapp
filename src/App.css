@@ -24,3 +24,8 @@ button:disabled { opacity: .5; cursor: default; }
 .tipo-scrutinio { background: #b00020; border-color: #b00020; }
 .tipo-uscita_didattica { background: #2e7d32; border-color: #2e7d32; }
 .tipo-verifica { background: #e65100; border-color: #e65100; }
+
+.sito ul { list-style: none; padding: 0; }
+.sito li { display: flex; justify-content: space-between; align-items: center; gap: 1rem; padding: .6rem 0; border-bottom: 1px solid #e3e8ef; }
+.sito li small { display: block; color: #666; }
+.pagine { display: flex; align-items: center; justify-content: center; gap: 1rem; margin-top: 1rem; }
