@@ -1,4 +1,4 @@
-import { useState } from 'react'
+import { useEffect, useState } from 'react'
 import { extractText } from '../extract'
 import { parseCircular } from '../parser/circular'
 import type { ParseResult, ProposedEvent } from '../parser/types'
@@ -8,9 +8,11 @@ const fmtDay = new Intl.DateTimeFormat('it-IT', { dateStyle: 'short' })
 
 interface Props {
   onConfirm: (events: ProposedEvent[]) => void
+  /** File arrivato da un'altra sorgente (es. sito della scuola) da analizzare subito. */
+  file?: File
 }
 
-export default function Upload({ onConfirm }: Props) {
+export default function Upload({ onConfirm, file }: Props) {
   const [stato, setStato] = useState<string>()
   const [testo, setTesto] = useState('')
   const [risultato, setRisultato] = useState<ParseResult>()
@@ -34,6 +36,11 @@ export default function Upload({ onConfirm }: Props) {
       setStato(undefined)
     }
   }
+
+  useEffect(() => {
+    if (file) handleFile(file)
+    // eslint-disable-next-line react-hooks/exhaustive-deps
+  }, [file])
 
   return (
     <section className="upload">
