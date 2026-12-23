@@ -7,14 +7,14 @@ export default defineConfig({
     react(),
     VitePWA({
       registerType: 'autoUpdate',
-      includeAssets: ['favicon.svg'],
+      includeAssets: ['favicon.png', 'logo.png'],
       manifest: {
         name: 'School Calendar - Belluzzi-Da Vinci',
         short_name: 'School Calendar',
         description: 'Calendario dei docenti generato dalle circolari scolastiche',
         lang: 'it',
-        theme_color: '#1d4e89',
-        background_color: '#ffffff',
+        theme_color: '#002f54',
+        background_color: '#f4f7fb',
         display: 'standalone',
         start_url: '/',
         icons: [

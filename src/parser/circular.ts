@@ -20,6 +20,8 @@ const CLASSI = /\b([1-5])\s?([A-Z]{1,2})\b/g
 export function cleanText(raw: string): string {
   return raw
     .replace(/\r/g, '')
+    .replace(/[\u200b-\u200d\ufeff]/g, '') // caratteri invisibili presenti nei PDF firmati
+    .replace(/https?:\/\/\S+/g, ' ') // i link contengono spesso numeri simili a date
     .replace(/[‘’]/g, "'")
     .replace(/[–—]/g, '-')
     .replace(/(\w)-\n(\w)/g, '$1$2') // parole spezzate a fine riga
@@ -30,7 +32,7 @@ export function cleanText(raw: string): string {
 
 export function parseHeader(text: string): CircularHeader {
   const h: CircularHeader = {}
-  const num = text.match(/\bcirc(?:olare)?\.?\s*n\.?\s*°?\s*(\d+)/i)
+  const num = text.match(/\bcirc(?:olare)?\.?\s*n(?:o|r|°)?\.?\s*°?\s*(\d+)/i)
   if (num) h.numero = Number(num[1])
   const ogg = text.match(/\boggetto\s*:\s*(.+)/i)
   if (ogg) h.oggetto = ogg[1].trim().replace(/\.$/, '')
@@ -66,7 +68,11 @@ export function parseCircular(raw: string, refDate = new Date()): ParseResult {
   const refYear = (header.dataEmissione ?? refDate).getFullYear()
   const events: ProposedEvent[] = []
 
+  const visti = new Set<string>()
   for (const d of findDates(text, refYear)) {
+    // Data della firma digitale, es. "BARBARA CAPPELLINI 13.09.2025 10:05:27 CEST": non è un evento
+    if (/^\s+\d{1,2}[:.]\d{2}[:.]\d{2}/.test(text.slice(d.index + d.length, d.index + d.length + 12))) continue
+
     // Ignora la data di emissione nell'intestazione ("Rimini, 10/12/2026")
     const lineStart = text.lastIndexOf('\n', d.index - 1) + 1
     if (/^\s*[A-Z][a-zà]+,\s*(?:l[iì]\s*)?$/.test(text.slice(lineStart, d.index))) continue
@@ -74,6 +80,12 @@ export function parseCircular(raw: string, refDate = new Date()): ParseResult {
 
     const [tipo, label] = detectType(frase, header.oggetto ?? '')
     const time = findTime(text.slice(d.index, d.index + 200).split(/\n\n/)[0])
+    // Date passate rispetto alla circolare (leggi, note, protocolli citati) non sono eventi;
+    // lo stesso giorno della circolare conta solo se c'è un orario.
+    const giorno = (d.end ?? d.start).getTime()
+    const emessa = header.dataEmissione?.getTime()
+    if (emessa !== undefined && (giorno < emessa || (giorno === emessa && !time))) continue
+
     const inizio = new Date(d.start)
     let fine = d.end ? new Date(d.end) : undefined
     if (time) {
@@ -91,6 +103,10 @@ export function parseCircular(raw: string, refDate = new Date()): ParseResult {
     if (tipo !== 'altro') score += 0.2
     if (luogo) score += 0.1
     if (classi.length) score += 0.1
+
+    const chiave = `${tipo}|${inizio.getTime()}`
+    if (visti.has(chiave)) continue // stessa data ripetuta nella circolare
+    visti.add(chiave)
 
     events.push({
       titolo: header.oggetto && tipo === 'altro' ? header.oggetto : label,

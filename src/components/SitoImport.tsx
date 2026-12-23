@@ -1,4 +1,5 @@
 import { useEffect, useState } from 'react'
+import type { CSSProperties } from 'react'
 import type { CircolareSito } from '../../api/_lib/sito'
 
 interface Props {
@@ -46,26 +47,27 @@ export default function SitoImport({ onFile }: Props) {
   }
 
   return (
-    <section className="sito">
-      <p>Circolari pubbliche da <a href="https://www.ittsrimini.edu.it/circolare/" target="_blank" rel="noreferrer">ittsrimini.edu.it</a>. Quelle riservate ai docenti non sono visibili.</p>
-      {stato && <p className="stato">{stato}</p>}
-      {errore && <p className="errore">{errore}</p>}
-      <ul>
-        {circolari.map(c => (
-          <li key={c.url}>
-            <div>
-              <b>{c.numero !== undefined && `n. ${c.numero} · `}{c.titolo}</b>
+    <section>
+      {stato && <p className="stato entra">{stato}</p>}
+      {errore && <p className="errore entra">{errore}</p>}
+      <ul className="lista-sito">
+        {circolari.map((c, i) => (
+          <li key={c.url} className="carta entra" style={{ '--i': i + 2 } as CSSProperties}>
+            <span className="numero">{c.numero ?? '—'}</span>
+            <div className="testo">
+              <b title={c.titolo}>{c.titolo}</b>
               <small>{c.data && fmt.format(new Date(c.data))}{c.tipologia && ` · ${c.tipologia}`}</small>
             </div>
-            <button disabled={!!stato} onClick={() => importa(c)}>Analizza</button>
+            <button className="secondario" disabled={!!stato} onClick={() => importa(c)}>Analizza</button>
           </li>
         ))}
       </ul>
       <div className="pagine">
-        <button disabled={pagina === 1 || !!stato} onClick={() => setPagina(p => p - 1)}>← Più recenti</button>
+        <button className="secondario" disabled={pagina === 1 || !!stato} onClick={() => setPagina(p => p - 1)}>← Più recenti</button>
         <span>Pagina {pagina}</span>
-        <button disabled={!!stato || circolari.length === 0} onClick={() => setPagina(p => p + 1)}>Meno recenti →</button>
+        <button className="secondario" disabled={!!stato || circolari.length === 0} onClick={() => setPagina(p => p + 1)}>Meno recenti →</button>
       </div>
+      <p className="sottotitolo" style={{ marginTop: 16, fontSize: '0.9rem' }}>Le circolari riservate ai docenti non sono pubbliche e non compaiono qui.</p>
     </section>
   )
 }

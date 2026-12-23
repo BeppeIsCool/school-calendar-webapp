@@ -1,31 +1,96 @@
-.app { max-width: 1100px; margin: 0 auto; padding: 1rem; }
-header { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 1rem; margin-bottom: 1rem; }
-header h1 { font-size: 1.4rem; margin: 0; color: #1d4e89; }
-nav { display: flex; gap: .5rem; }
-button { padding: .5rem 1rem; border: 1px solid #1d4e89; border-radius: 6px; background: white; color: #1d4e89; cursor: pointer; font: inherit; }
-button.attivo, button:not(:disabled):hover { background: #1d4e89; color: white; }
-button:disabled { opacity: .5; cursor: default; }
+/* ---------- Intestazione ---------- */
+.testata {
+  position: sticky; top: 0; z-index: 10;
+  background: rgb(0 47 84 / 92%);
+  backdrop-filter: blur(14px) saturate(1.4);
+  color: white;
+}
+.testata-dentro { max-width: 1120px; margin: 0 auto; padding: 14px 20px; display: flex; align-items: center; gap: 16px; flex-wrap: wrap; }
+.marchio { display: flex; align-items: center; gap: 12px; margin-right: auto; }
+.marchio img { width: 44px; height: 44px; border-radius: 50%; background: white; padding: 2px; transition: transform 0.8s var(--molla); }
+.marchio:hover img { transform: rotate(-12deg) scale(1.06); }
+.marchio b { display: block; font-size: 1.2rem; line-height: 1.1; letter-spacing: 0.01em; }
+.marchio small { opacity: 0.7; font-size: 0.85rem; }
 
-.dropzone { display: block; padding: 2.5rem 1rem; border: 2px dashed #9bb3d1; border-radius: 10px; text-align: center; cursor: pointer; color: #555; }
+/* Menu a pillola con indicatore che scorre sotto la voce attiva */
+.menu { position: relative; display: grid; grid-template-columns: repeat(3, 1fr); background: rgb(255 255 255 / 10%); border-radius: 999px; padding: 4px; }
+.menu button { position: relative; z-index: 1; border: 0; background: none; color: rgb(255 255 255 / 75%); font-family: inherit; font-weight: 600; font-size: 0.95rem; padding: 9px 18px; border-radius: 999px; cursor: pointer; transition: color 0.3s; white-space: nowrap; }
+.menu button[aria-current='page'] { color: var(--navy); }
+.menu .pillola { position: absolute; top: 4px; bottom: 4px; left: 4px; width: calc((100% - 8px) / 3); background: white; border-radius: 999px; transition: transform 0.55s var(--molla); transform: translateX(calc(var(--pos) * 100%)); box-shadow: 0 4px 14px rgb(0 0 0 / 20%); }
+
+/* ---------- Contenuto ---------- */
+main { max-width: 1120px; margin: 0 auto; padding: 28px 20px 60px; }
+.titolo-pagina { font-size: clamp(1.8rem, 4vw, 2.6rem); font-weight: 700; color: var(--navy); margin: 0 0 4px; letter-spacing: -0.01em; }
+.sottotitolo { color: var(--testo-2); margin: 0 0 24px; font-size: 1.05rem; }
+.carta { background: var(--carta); border-radius: var(--raggio); box-shadow: var(--ombra); padding: 20px; }
+
+button.primario, button.secondario {
+  font-family: inherit; font-weight: 600; font-size: 1rem; border-radius: 12px; padding: 11px 20px; cursor: pointer; border: 0;
+  transition: transform 0.4s var(--molla), box-shadow 0.4s var(--molla), background 0.3s, opacity 0.3s;
+}
+button.primario { background: var(--navy); color: white; box-shadow: 0 6px 18px rgb(0 47 84 / 25%); }
+button.secondario { background: #e8eef6; color: var(--navy); }
+button.primario:not(:disabled):hover, button.secondario:not(:disabled):hover { transform: translateY(-2px); }
+button.primario:not(:disabled):active, button.secondario:not(:disabled):active { transform: scale(0.97); }
+button:disabled { opacity: 0.45; cursor: default; }
+
+.stato { display: flex; align-items: center; gap: 10px; color: var(--blu); font-weight: 600; }
+.stato::before { content: ''; width: 16px; height: 16px; border-radius: 50%; border: 2.5px solid currentColor; border-right-color: transparent; animation: gira 0.7s linear infinite; }
+@keyframes gira { to { transform: rotate(360deg); } }
+.errore { color: #b3261e; background: #fdecea; padding: 10px 14px; border-radius: 10px; }
+
+/* ---------- Caricamento ---------- */
+.dropzone {
+  display: grid; place-items: center; gap: 6px; text-align: center; cursor: pointer;
+  padding: 48px 20px; border-radius: var(--raggio); background: var(--carta); box-shadow: var(--ombra);
+  border: 2px dashed var(--blu-chiaro); color: var(--testo-2);
+  transition: transform 0.5s var(--molla), border-color 0.3s, background 0.3s;
+}
+.dropzone:hover, .dropzone.sopra { transform: scale(1.01); border-color: var(--blu); background: #f7faff; }
 .dropzone input { display: none; }
-.stato { color: #1d4e89; }
-.errore { color: #b00020; }
+.dropzone .icona { font-size: 2.4rem; transition: transform 0.6s var(--molla); }
+.dropzone:hover .icona, .dropzone.sopra .icona { transform: translateY(-6px) rotate(-6deg); }
+.dropzone b { color: var(--navy); font-size: 1.15rem; }
 
-.anteprima { display: grid; grid-template-columns: 1fr 1fr; gap: 1.5rem; margin-top: 1rem; }
-@media (max-width: 760px) { .anteprima { grid-template-columns: 1fr; } }
-.anteprima pre { white-space: pre-wrap; max-height: 60vh; overflow: auto; background: #f5f7fa; padding: .75rem; border-radius: 6px; font-size: .8rem; }
-.anteprima ul { list-style: none; padding: 0; }
-.anteprima li { padding: .5rem; border-bottom: 1px solid #e3e8ef; }
-.anteprima li small { display: block; color: #666; margin-top: .25rem; }
-.anteprima li.incerto { background: #fff7e0; }
+.anteprima { display: grid; grid-template-columns: 1fr 1.15fr; gap: 20px; margin-top: 24px; align-items: start; }
+@media (max-width: 800px) { .anteprima { grid-template-columns: 1fr; } }
+.anteprima h3 { margin: 0 0 12px; color: var(--navy); }
+.anteprima pre { white-space: pre-wrap; max-height: 60vh; overflow: auto; margin: 0; font-size: 0.8rem; color: var(--testo-2); }
 
-.tipo-consiglio_classe { background: #1d4e89; border-color: #1d4e89; }
-.tipo-collegio_docenti { background: #6a3d9a; border-color: #6a3d9a; }
-.tipo-scrutinio { background: #b00020; border-color: #b00020; }
-.tipo-uscita_didattica { background: #2e7d32; border-color: #2e7d32; }
-.tipo-verifica { background: #e65100; border-color: #e65100; }
+.evento-proposto { display: flex; gap: 12px; padding: 14px; border-radius: 14px; border: 1px solid var(--bordo); margin-bottom: 10px; cursor: pointer; transition: border-color 0.3s, background 0.3s, transform 0.4s var(--molla); }
+.evento-proposto:hover { transform: translateX(4px); }
+.evento-proposto:has(input:checked) { border-color: var(--blu); background: #f3f7fe; }
+.evento-proposto.incerto { border-left: 4px solid #f2b705; }
+.evento-proposto input { accent-color: var(--navy); width: 18px; height: 18px; margin-top: 3px; flex: none; }
+.evento-proposto b { display: block; color: var(--navy); }
+.evento-proposto .meta { color: var(--testo-2); font-size: 0.92rem; }
+.evento-proposto small { display: block; color: #8796a8; margin-top: 4px; font-size: 0.82rem; }
 
-.sito ul { list-style: none; padding: 0; }
-.sito li { display: flex; justify-content: space-between; align-items: center; gap: 1rem; padding: .6rem 0; border-bottom: 1px solid #e3e8ef; }
-.sito li small { display: block; color: #666; }
-.pagine { display: flex; align-items: center; justify-content: center; gap: 1rem; margin-top: 1rem; }
+/* ---------- Sito della scuola ---------- */
+.lista-sito { list-style: none; padding: 0; margin: 0; display: grid; grid-template-columns: minmax(0, 1fr); gap: 10px; }
+.lista-sito li { display: flex; align-items: center; gap: 16px; padding: 16px 18px; transition: transform 0.5s var(--molla), box-shadow 0.5s var(--molla); }
+.lista-sito li:hover { transform: translateY(-3px); box-shadow: 0 2px 4px rgb(0 47 84 / 6%), 0 16px 36px rgb(0 47 84 / 12%); }
+.lista-sito .numero { flex: none; display: grid; place-items: center; width: 52px; height: 52px; border-radius: 14px; background: var(--navy); color: white; font-weight: 700; }
+.lista-sito .testo { flex: 1; min-width: 0; }
+.lista-sito .testo b { display: block; color: var(--navy); overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+.lista-sito .testo small { color: var(--testo-2); }
+.pagine { display: flex; align-items: center; justify-content: center; gap: 14px; margin-top: 20px; color: var(--testo-2); }
+
+/* ---------- Calendario (FullCalendar con i colori della scuola) ---------- */
+.calendario {
+  --fc-classic-button: var(--navy);
+  --fc-classic-button-border: var(--navy);
+  --fc-classic-button-strong: var(--blu);
+  --fc-classic-button-strong-border: var(--blu);
+  --fc-classic-primary: var(--blu);
+  --fc-classic-today: #4472c414;
+  --fc-classic-border: var(--bordo);
+  --fc-classic-foreground: var(--testo);
+}
+.calendario h2 { color: var(--navy); font-weight: 700; text-transform: capitalize; }
+.calendario button { border-radius: 10px !important; font-family: inherit !important; transition: transform 0.4s var(--molla); }
+.calendario button:active { transform: scale(0.95); }
+
+.legenda { display: flex; flex-wrap: wrap; gap: 14px; margin-top: 14px; color: var(--testo-2); font-size: 0.9rem; }
+.legenda span::before { content: ''; display: inline-block; width: 10px; height: 10px; border-radius: 3px; margin-right: 6px; background: var(--c); }
+@media (max-width: 600px) { .menu { flex: 1 1 100%; } }
