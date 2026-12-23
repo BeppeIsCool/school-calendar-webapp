@@ -51,3 +51,22 @@ describe('parseCircular', () => {
     expect(collegio.inizio).toEqual(new Date(2026, 11, 18, 15, 0))
   })
 })
+
+// Struttura tipica di una circolare reale pubblicata sul sito della scuola (testo accorciato)
+const CIRCOLARE_REALE = `Rimini, 08/01/2026
+Circolare no. 334
+Alle studentesse e agli studenti delle classi I, II, III e IV
+OGGETTO: Iscrizioni a.s. 2026/2027
+Si comunica che le domande di iscrizione possono essere presentate dal 13 gennaio al 14 febbraio 2026.
+Ai sensi della Risoluzione 106/E del 17/12/2019 le tasse vanno versate entro il 14 febbraio 2026.
+IL DIRIGENTE SCOLASTICO
+BARBARA CAPPELLINI 08.01.2026 10:14:31 CET`
+
+describe('parseCircular su una circolare reale', () => {
+  const r = parseCircular(CIRCOLARE_REALE)
+  it('legge "Circolare no."', () => expect(r.header.numero).toBe(334))
+  it('ignora firma digitale, riferimenti passati e date ripetute', () => {
+    expect(r.events.map(e => e.inizio)).toEqual([new Date(2026, 0, 13), new Date(2026, 1, 14)])
+    expect(r.events[0].fine).toEqual(new Date(2026, 1, 14))
+  })
+})

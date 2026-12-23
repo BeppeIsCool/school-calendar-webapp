@@ -1,6 +1,43 @@
+@import '@fontsource/titillium-web/400.css';
+@import '@fontsource/titillium-web/600.css';
+@import '@fontsource/titillium-web/700.css';
+
+/* Colori presi dal sito e dal logo dell'ITTS Belluzzi-Da Vinci */
 :root {
-  font-family: system-ui, -apple-system, 'Segoe UI', Roboto, sans-serif;
-  color: #1a1a1a;
-  background: #ffffff;
+  --navy: #002f54;
+  --blu: #4472c4;
+  --blu-medio: #5b93d6;
+  --blu-chiaro: #7fb4e4;
+  --verde: #0f842e;
+  --sfondo: #f4f7fb;
+  --carta: #ffffff;
+  --testo: #0d1b2a;
+  --testo-2: #5a6b7d;
+  --bordo: #e2e8f0;
+  --raggio: 18px;
+  --ombra: 0 1px 2px rgb(0 47 84 / 6%), 0 8px 28px rgb(0 47 84 / 8%);
+  --molla: cubic-bezier(0.22, 1, 0.36, 1); /* parte veloce e si ferma morbida */
+
+  font-family: 'Titillium Web', system-ui, sans-serif;
+  color: var(--testo);
+  background: var(--sfondo);
+  -webkit-font-smoothing: antialiased;
 }
-body { margin: 0; }
+
+body { margin: 0; min-height: 100vh; }
+
+/* Entrata morbida degli elementi: --i ritarda ogni elemento di una lista */
+@keyframes entra {
+  from { opacity: 0; transform: translateY(14px) scale(0.98); filter: blur(4px); }
+  to { opacity: 1; transform: none; filter: none; }
+}
+.entra { animation: entra 0.6s var(--molla) both; animation-delay: calc(var(--i, 0) * 60ms); }
+
+/* Cambio di schermata con la View Transitions API del browser */
+::view-transition-old(root) { animation: 0.25s ease both sfuma-via; }
+::view-transition-new(root) { animation: 0.45s var(--molla) both entra; }
+@keyframes sfuma-via { to { opacity: 0; transform: translateY(-8px); } }
+
+@media (prefers-reduced-motion: reduce) {
+  *, ::view-transition-old(root), ::view-transition-new(root) { animation: none !important; transition: none !important; }
+}

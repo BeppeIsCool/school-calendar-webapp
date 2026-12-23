@@ -29,17 +29,18 @@ function text(html: string): string {
 /** Estrae le circolari da una pagina dell'elenco (/circolare/page/N/). Le circolari riservate vengono saltate. */
 export function parseElenco(html: string): CircolareSito[] {
   const out: CircolareSito[] = []
-  const blocchi = html.split(/Card della circolare/i).slice(1)
-  for (const b of blocchi) {
-    const href = b.match(/href="(https?:\/\/www\.ittsrimini\.edu\.it\/circolare\/[^"/]+\/)"/i)
-    if (!href) continue // contenuto riservato
+  // Ogni card pubblica è <a class="presentation-card-link" href="..."><article aria-label="Card della circolare">…</article></a>;
+  // quelle riservate hanno l'<article> senza link e vengono saltate.
+  const card = /(?:<a[^>]*presentation-card-link[^>]*href="([^"]+)"[^>]*>\s*)?<article[^>]*Card della circolare[^>]*>([\s\S]*?)<\/article>/gi
+  for (const [, href, b] of html.matchAll(card)) {
+    if (!href || !/\/circolare\//.test(href)) continue
     const h2 = b.match(/<h2[^>]*>([\s\S]*?)<\/h2>/i)
     const t = text(b)
     const num = t.match(/circ\.\s*n\.?\s*(\d+)/i)
     const data = t.match(/\b(\d{4})\s+(\d{1,2})\s+(Gen|Feb|Mar|Apr|Mag|Giu|Lug|Ago|Set|Ott|Nov|Dic)\b/i)
     const tip = b.match(/tipologia-circolare\/[^"]*"[^>]*>([\s\S]*?)<\/a>/i)
     out.push({
-      url: href[1],
+      url: decode(href),
       titolo: h2 ? text(h2[1]) : t.slice(0, 120),
       numero: num ? Number(num[1]) : undefined,
       data: data

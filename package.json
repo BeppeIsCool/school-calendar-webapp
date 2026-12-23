@@ -11,6 +11,7 @@
     "test": "vitest run"
   },
   "dependencies": {
+    "@fontsource/titillium-web": "^5.3.1",
     "@fullcalendar/react": "^7.1.5",
     "@supabase/supabase-js": "^2.120.0",
     "date-fns": "^4.4.0",
